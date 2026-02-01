@@ -50,4 +50,3 @@ for(let element of swElements)
         }
     });
 }
-
