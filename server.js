@@ -10,7 +10,7 @@ const cors = require("cors");
 const express = require("express");
 const expressStatic = require('express').static;
 const middleware = require("./code/middleware")
-const {visitor, logVisit, readImages} = require("./code/middleware");
+const {visitor, logVisit} = require("./code/middleware");
 
 //Paths
 const staticHtmlPath = "./website";
@@ -28,7 +28,6 @@ app.use((req, res, next) =>{
     //Prevents running these methods for every asset that's loaded
     if(req.url === '/' || ['pages'].includes(subdirectory[1])) {
         logVisit(req, res);
-        readImages(req, res);
     }
     next();
 });
