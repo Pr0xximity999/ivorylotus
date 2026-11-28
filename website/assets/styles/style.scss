@@ -117,11 +117,19 @@ body{
 .blogImg{
     width: 60%;
 }
+.fill-w{
+  width: 100%;
+}
+.ascii-art{
+  font-family: monospace;
+  white-space: pre;
+  line-height: 1.2;
+}
+.w-50{
+  width: 50em;
+}
 
 ///Background
-#background{
-  height: 100vh;
-}
 #welcomeCard{
   height: fit-content;
 }
@@ -133,6 +141,7 @@ footer{
 #body{
     display: flex;
     justify-content: center;
+    width: 99vw;
 }
 #sidebar{
     width: 20%;
