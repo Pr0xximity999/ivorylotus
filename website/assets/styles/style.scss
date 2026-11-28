@@ -47,9 +47,13 @@ body{
 /// 
 
 /// Classes
-.outerMargin{
+.margin-1{
     margin: 1em;
 } 
+.margin-top-1{
+  margin-top: 1em;
+}
+
 .cardBox{
     padding: 0.5em;
 }
@@ -64,11 +68,12 @@ body{
 #jermaHidden{
   position: fixed;
 }
-#sideBarRight{
-    justify-content: center;
-}
 #aboutMe{
   column-gap: 1em;
+}
+#nav{
+  display: flex;
+  justify-content: space-evenly;
 }
 
 /// Blog
@@ -112,11 +117,19 @@ body{
 .blogImg{
     width: 60%;
 }
+.fill-w{
+  width: 100%;
+}
+.ascii-art{
+  font-family: monospace;
+  white-space: pre;
+  line-height: 1.2;
+}
+.w-50{
+  width: 50em;
+}
 
 ///Background
-#background{
-  height: 100vh;
-}
 #welcomeCard{
   height: fit-content;
 }
@@ -128,9 +141,11 @@ footer{
 #body{
     display: flex;
     justify-content: center;
+    width: 99vw;
 }
-#sideBarLeft{
+#sidebar{
     width: 20%;
+    height: 100%;
     max-width: 20em;
     min-width: 15em;
 }
@@ -358,7 +373,7 @@ a[href]:hover:not(.noGlitch){
 }
 @media screen and (max-width: 1100px)
 {
-  #sideBarLeft{
+  #sidebar{
     display: none;
   }
   #pageBody{
@@ -372,9 +387,6 @@ a[href]:hover:not(.noGlitch){
     display: flex;
     flex-direction: column;
   }
-  #sideBarRight{
-    width: 60vw
-  }
 }
 
 
@@ -383,7 +395,7 @@ a[href]:hover:not(.noGlitch){
 {
  
   #mainBody{
-    width: 60vw;
+    width: 50em;
   }
  #docsDiv {
     margin-left: auto;
