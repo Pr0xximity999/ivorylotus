@@ -21,8 +21,12 @@ body {
   box-shadow: 0px 0px 9px 0px hsl(110, 100%, 59%);
 }
 
-.outerMargin {
+.margin-1 {
   margin: 1em;
+}
+
+.margin-top-1 {
+  margin-top: 1em;
 }
 
 .cardBox {
@@ -41,12 +45,13 @@ body {
   position: fixed;
 }
 
-#sideBarRight {
-  justify-content: center;
-}
-
 #aboutMe {
   column-gap: 1em;
+}
+
+#nav {
+  display: flex;
+  justify-content: space-evenly;
 }
 
 #mainBlogBody {
@@ -109,8 +114,9 @@ footer {
   justify-content: center;
 }
 
-#sideBarLeft {
+#sidebar {
   width: 20%;
+  height: 100%;
   max-width: 20em;
   min-width: 15em;
 }
@@ -326,7 +332,7 @@ a[href]:hover:not(.noGlitch) {
   }
 }
 @media screen and (max-width: 1100px) {
-  #sideBarLeft {
+  #sidebar {
     display: none;
   }
   #pageBody {
@@ -340,13 +346,10 @@ a[href]:hover:not(.noGlitch) {
     display: flex;
     flex-direction: column;
   }
-  #sideBarRight {
-    width: 60vw;
-  }
 }
 @media screen and (min-width: 900px) {
   #mainBody {
-    width: 60vw;
+    width: 50em;
   }
   #docsDiv {
     margin-left: auto;
