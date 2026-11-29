@@ -4,7 +4,8 @@
 <head>
     <title>WEBISTE</title>
     <meta property="og:title" content="WEBISTE????????" />
-    <meta property="og:description" content="Personal website where i put stuff about myself and things i do/make and other cool stuff and" />
+    <meta property="og:description"
+        content="Personal website where i put stuff about myself and things i do/make and other cool stuff and" />
     <meta property="og:url" content="https://ivorylotus.dev" />
     <meta property="og:site_name" content="The webbed site of ivory">
     <meta name="theme-color" content="#43B581" />
@@ -16,9 +17,9 @@
 
     <link rel="shortcut icon" href="/assets/images/icon.gif" type="image/x-icon">
     <link rel="stylesheet" href="/assets/styles/style.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 </head>
 
 <div id="crtDiv" class="crt"></div>
@@ -28,13 +29,15 @@
 <audio id="jermaSound" src="/assets/audio/fnaf_scare.ogg"></audio>
 
 <body>
-    <nav id="nav" class="cardBox">
+    <nav id="nav" class="cardBox fixed fill-w-95">
         <a href="/"><b>Homepage</b></a>
+        <p>|</p>
         <a href="/pages/music.html"><b>Music thingies</b></a>
+        <p>|</p>
         <a href="/pages/photo-album.html"><b>Photography!</b></a>
     </nav>
-    <div id="body">
-        <div id="sidebar">
+    <div class="flex-row">
+        <div id="sidebar" class="margin-top-5">
             <div class="cardBox flickerIn glow margin-1">
                 <h1 id="sideBarLeftTitle">W sidebar</h1>
                 <ul>
@@ -62,16 +65,15 @@
                 </ul>
             </div>
         </div>
-        <div id="pageBody" class="flex-row">
-            <div id="mainBody">
-                <div id="topRow">
-                    <div id="welcomeAndDocsDiv" class="flex-row">
-                        <div id="welcomeCard" class="cardBox flickerIn glow margin-1">
-                            <h1>Hellooo</h1>
-                            <p>Welcome to my amazing website!!!</p>
-                            <p></p>
-                            <a href="pages/fridge.html">Click for cool plant in fridge</a><br>
-                            <button id="jermaButton" onclick="{
+        <div id="pageBody" class="margin-top-5">
+            <div id="topRow">
+                <div id="welcomeAndDocsDiv" class="flex-row">
+                    <div class="cardBox flickerIn glow flex-column">
+                        <h1>Hellooo</h1>
+                        <p>Welcome to my amazing website!!!</p>
+                        <p></p>
+                        <a href="pages/fridge.html">Click for cool plant in fridge</a><br>
+                        <button id="jermaButton" onclick="{
     
                                 // Show him and play his noise
                                 var jermaDiv = document.getElementById('jermaDiv')
@@ -85,67 +87,68 @@
                                     document.getElementById('jermaButton').remove();
                                 });
                                 }">Button that does something</button>
-                        </div>
-                        <div id="docsDiv" class="cardBox flickerIn glow margin-1 rounded">
-                            <a href="https://docs.ivorylotus.dev">
-                                <img id="docsThumbnail" src="https://docs.ivorylotus.dev/static/og-image.png"
-                                    alt="the clickable image to my docs and notes website">
-                            </a>
-                        </div>
                     </div>
-                    <div id="quoteAndStoneDiv" class="flex-column">
-                        <div id="quoteDiv" class="cardBox flickerIn glow margin-1">
-                            <h4 id="quoteText" class="slowWriter">>And i watched the water unfold~</h4>
-                        </div>
-                        <div id="poopStoneDiv" class="cardBox flickerIn glow margin-1">
-                            <h3><a class="noGlitch" href="https://noita.wiki.gg/wiki/Kakkakikkare" target="_blank">NOITA
-                                    POOP STONE</a></h3>
-                            <img src="https://noita.wiki.gg/images/3/3d/Item_kakke.png" alt="Noita poop stone">
-                        </div>
-                    </div>
-                </div>
-                <div id="aboutMe" class="cardBox flickerIn glow margin-1 flex-row">
-                    <div id="aboutmeLeft">
-                        <p class="newlineOnEnter"><b>Heya! I'm Ivory 🌻</b>
-                            I'm a comp-sci student and scp enjoyer.
-
-                            I like to program and make my own stuffs even though i lack a lot of motivation a lot of
-                            times lol.
-                            For hobbies i like to draw, crochet (still learning!), play the piano and read ^-^
-
-                        </p>
-                    </div>
-                    <div id="aboutmeRight">
-                        <p class="newlineOnEnter">I made this website since ive seen a really cool one and wanted to
-                            make my own :3:3
-                            Expect this site to change a lot since im constantly working on it, so the entire look can
-                            suddenly change.
-                        </p>
-                    </div>
-                </div>
-                <div id="gifCarrousel" class="cardBox flickerIn glow margin-1 flex-column">
-                    <h2>Some cool gifs(or not gifs) my friends told me to add :3</h2>
-                    <div id="gifCarrouselContents">
-                        <script src="scripts/imagedrawer.js" defer></script>
-                    </div>
-                    <p>^scrollbar^</pforgot>
-                </div>
-                <div id="mainPageFooter" class="cardBox flickerIn glow margin-1 flex-row">
-                    <div>
-                        <p>Made by me :3</p>
-                        <p><a href="https://docs.ivorylotus.dev">My docs website!!!!!</a></p>
-                        <br>
-                        <a href="https://hotlinewebring.club/ivorylotus/previous"><--- </a>
-                                <a href="https://hotlinewebring.club">super awesome cool webring (its a bit broken,
-                                    sorry)</a>
-                                <a href="https://hotlinewebring.club/ivorylotus/next">---></a>
-                    </div>
-                    <div>
-                        <p>Inspired by: </p>
-                        <a href="https://dimden.dev/" target="_blank">
-                            <img src="https://dimden.dev/services/images/88x31.gif" alt="dimden">
+                    <div id="docsDiv" class="cardBox flickerIn glow margin-left-1 rounded">
+                        <a href="https://docs.ivorylotus.dev">
+                            <img id="docsThumbnail" src="https://docs.ivorylotus.dev/static/og-image.png"
+                                alt="the clickable image to my docs and notes website">
                         </a>
                     </div>
+                </div>
+                <div id="quoteAndStoneDiv" class="margin-top-1 margin-left-1">
+                    <div id="quoteDiv" class="cardBox flickerIn glow">
+                        <h4 id="quoteText" class="slowWriter">>And i watched the water unfold~</h4>
+                    </div>
+                    <div id="poopStoneDiv" class="cardBox flickerIn glow margin-top-1">
+                        <h3>
+                            <a class="noGlitch" href="https://noita.wiki.gg/wiki/Kakkakikkare" target="_blank">NOITA
+                                POOP STONE</a>
+                        </h3>
+                        <img src="https://noita.wiki.gg/images/3/3d/Item_kakke.png" alt="Noita poop stone">
+                    </div>
+                </div>
+            </div>
+            <div id="aboutMe" class="cardBox flickerIn glow margin-top-1 flex-row">
+                <div id="aboutmeLeft">
+                    <p class="newlineOnEnter"><b>Heya! I'm Ivory 🌻</b>
+                        I'm a comp-sci student and scp enjoyer.
+
+                        I like to program and make my own stuffs even though i lack a lot of motivation a lot of
+                        times lol.
+                        For hobbies i like to draw, crochet (still learning!), play the piano and read ^-^
+
+                    </p>
+                </div>
+                <div id="aboutmeRight">
+                    <p class="newlineOnEnter">I made this website since ive seen a really cool one and wanted to
+                        make my own :3:3
+                        Expect this site to change a lot since im constantly working on it, so the entire look can
+                        suddenly change.
+                    </p>
+                </div>
+            </div>
+            <div id="gifCarrousel" class="cardBox flickerIn glow margin-top-1 flex-column">
+                <h2>Some cool gifs(or not gifs) my friends told me to add :3</h2>
+                <div id="gifCarrouselContents">
+                    <script src="scripts/imagedrawer.js" defer></script>
+                </div>
+                <p>^scrollbar^</p>
+            </div>
+            <div id="mainPageFooter" class="cardBox flickerIn glow margin-top-1 flex-row">
+                <div>
+                    <p>Made by me :3</p>
+                    <p><a href="https://docs.ivorylotus.dev">My docs website!!!!!</a></p>
+                    <br>
+                    <a href="https://hotlinewebring.club/ivorylotus/previous"><--- </a>
+                            <a href="https://hotlinewebring.club">super awesome cool webring (its a bit broken,
+                                sorry)</a>
+                            <a href="https://hotlinewebring.club/ivorylotus/next">---></a>
+                </div>
+                <div>
+                    <p>Inspired by: </p>
+                    <a href="https://dimden.dev/" target="_blank">
+                        <img src="https://dimden.dev/services/images/88x31.gif" alt="dimden">
+                    </a>
                 </div>
             </div>
         </div>
@@ -156,7 +159,7 @@
     <source src="assets/audio/ElectricalHum.wav" type="audio/wav">
 </audio>
 <!-- Order V important!!!! (hi random stranger!! :3) -->
-<script src="scripts/startup-flicker.js"></script>
+<!-- <script src="scripts/startup-flicker.js"></script> -->
 <script src="scripts/quoter.js"></script>
 <script src="scripts/slowWriter.js"></script>
 <script>
