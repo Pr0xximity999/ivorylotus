@@ -46,6 +46,11 @@ body{
 /// Global positionings
 /// 
 
+/// Make sure everything is contained
+* {
+  box-sizing: border-box;
+}
+
 /// Classes
 .margin-1{
     margin: 1em;
@@ -124,9 +129,14 @@ body{
   font-family: monospace;
   white-space: pre;
   line-height: 1.2;
+  text-wrap-mode: wrap;
 }
 .w-50{
   width: 50em;
+}
+.center-content{
+  display: flex;
+  align-items: center;
 }
 
 ///Background
