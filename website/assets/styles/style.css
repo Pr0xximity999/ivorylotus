@@ -1,11 +1,24 @@
-p, h1, h2, h3, h4, h5, h6, a, ul, ol, li {
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a,
+ul,
+ol,
+li {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   color: hsl(110, 100%, 59%);
   text-shadow: 0px 0px 6px 3px hsl(110, 100%, 59%);
   margin: 0;
 }
 
-.glitchText, h1, h2, h3 {
+.glitchText,
+h1,
+h2,
+h3 {
   animation: textShadow 1.6s infinite;
 }
 
@@ -33,6 +46,50 @@ body {
   margin-top: 1em;
 }
 
+.margin-top-2 {
+  margin-top: 2em;
+}
+
+.margin-top-5 {
+  margin-top: 5em;
+}
+
+.margin-left-1 {
+  margin-left: 1em;
+}
+
+.margin-left-2 {
+  margin-left: 2em;
+}
+
+.margin-left-5 {
+  margin-left: 5em;
+}
+
+.margin-right-1 {
+  margin-right: 1em;
+}
+
+.margin-right-2 {
+  margin-right: 2em;
+}
+
+.margin-right-5 {
+  margin-right: 5em;
+}
+
+.margin-bottom-1 {
+  margin-bottom: 1em;
+}
+
+.margin-bottom-2 {
+  margin-bottom: 2em;
+}
+
+.margin-bottom-5 {
+  margin-bottom: 5em;
+}
+
 .cardBox {
   padding: 0.5em;
 }
@@ -56,25 +113,10 @@ body {
 #nav {
   display: flex;
   justify-content: space-evenly;
-}
-
-#mainBlogBody {
-  margin-left: 1em;
-  row-gap: 1em;
-}
-
-#blogBody {
-  justify-content: center;
-}
-
-#blogHeaderTitle {
-  font-size: 1.5em;
-  margin-bottom: 0.5em;
-}
-
-#blogText {
-  overflow: hidden;
-  padding: 1em;
+  text-wrap: nowrap;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 .cardBox {
@@ -105,6 +147,10 @@ body {
   width: 100%;
 }
 
+.fill-w-95 {
+  width: 95%;
+}
+
 .ascii-art {
   font-family: monospace;
   white-space: pre;
@@ -116,53 +162,39 @@ body {
   width: 50em;
 }
 
-.center-content {
+.center-items {
   display: flex;
   align-items: center;
 }
 
-#welcomeCard {
-  height: fit-content;
+.center-premium {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.fixed {
+  position: fixed;
 }
 
 footer {
   margin: auto;
 }
 
-#body {
-  display: flex;
-  justify-content: center;
-  width: 99vw;
-}
-
 #sidebar {
-  width: 20%;
   height: 100%;
   max-width: 20em;
   min-width: 15em;
 }
 
-#pageBody {
-  margin-bottom: 0%;
-}
-
-#jermaHidden, #jermaPhoto {
+#jermaHidden,
+#jermaPhoto {
   display: inline;
   width: 100vw;
   height: 100vh;
-}
-
-#docsDiv {
-  max-width: fit-content;
-  height: fit-content;
-}
-
-#docsThumbnail {
-  max-height: 100%;
-}
-
-#quoteDiv {
-  margin-bottom: 0;
 }
 
 #gifCarrousel {
@@ -172,14 +204,7 @@ footer {
 #gifCarrouselContents {
   display: flex;
   overflow: auto;
-}
-
-#mainBlogBody {
-  width: 80%;
-}
-
-#blogSideBarLeft {
-  width: 8%;
+  contain: inline-size;
 }
 
 a[href]:hover:not(.noGlitch) {
@@ -337,10 +362,6 @@ a[href]:hover:not(.noGlitch) {
 }
 
 @media screen and (min-width: 1100px) {
-  #docsDiv {
-    margin-left: auto;
-    margin-right: auto;
-  }
   #topRow {
     display: flex;
     flex-direction: row;
@@ -367,29 +388,24 @@ a[href]:hover:not(.noGlitch) {
     display: flex;
     flex-direction: column;
   }
+  #quoteAndStoneDiv {
+    margin-left: 0;
+  }
 }
 @media screen and (min-width: 900px) {
-  #mainBody {
+  #pageBody {
     width: 50em;
-  }
-  #docsDiv {
-    margin-left: auto;
-    margin-right: auto;
+    flex: 0 0 auto;
+    align-items: center;
   }
 }
 @media screen and (max-width: 900px) {
-  #mainBody {
-    width: 100vw;
+  #pageBody {
+    width: 100%;
   }
   #welcomeAndDocsDiv {
     display: flex;
     flex-direction: row;
-  }
-  #welcomeCard {
-    height: 100%;
-  }
-  #docsThumbnail {
-    height: 100%;
   }
   #topRow {
     display: flex;
