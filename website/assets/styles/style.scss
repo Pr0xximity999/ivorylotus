@@ -118,6 +118,10 @@ body {
   margin-bottom: 5em;
 }
 
+.nav-spacing{
+  margin-top: 3em;
+}
+
 .cardBox {
   padding: 0.5em;
 }
@@ -141,12 +145,14 @@ body {
 }
 
 #nav {
+  position: fixed;
   display: flex;
   justify-content: space-evenly;
   text-wrap: nowrap;
   top: 0;
   left: 0;
   right: 0;
+  z-index: 0;
 }
 
 
@@ -211,10 +217,6 @@ body {
   align-items: flex-start;
   width: fit-content;
   margin: 0 auto;
-}
-
-.fixed {
-  position: fixed;
 }
 
 /// Main pages
@@ -306,7 +308,10 @@ a[href]:hover:not(.noGlitch) {
   height: 100%;
   position: fixed;
   pointer-events: none;
-
+  z-index: 1;
+  left: 0;
+  top: 0;
+  right: 0;
 }
 
 @keyframes textShadow {
