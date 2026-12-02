@@ -1,7 +1,4 @@
-# Blog
-This is uhhhh  
-uhhhhhh   
-uhhhhhhhhhhhhmmmm   
-yeag   
+# Website!!
+Every dev neeeds their own corner on the internet nowadays :3
 
-# URL: https://ivorylotus.dev
+URL: https://ivorylotus.dev
