@@ -10,7 +10,7 @@ quoteText.textContent = ">" + qoutes[index];
 fetch(`https://ori.ivorylotus.dev/zin/all`)
 .then(response => response.json())
 .then(data => {
-    var quotes = data.sentences;
+    var quotes = data;
     var index = Math.floor(Math.random() * quotes.length);
 
     quoteText.textContent = ">" + qoutes[index].sentence;
