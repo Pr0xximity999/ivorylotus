@@ -1,11 +1,12 @@
 version: '3'
 services:
-  tominhisroom:
-    image: tomsom999/blog:latest
+  ivorylotus:
+    image: tomsom999/ivorylotus:latest
     ports:
       - "3001:3001"
     networks:
-      - tominhisroom
+      - ori-net
 
 networks:
-  tominhisroom:
+  ori-net:
+    name: ori-net
