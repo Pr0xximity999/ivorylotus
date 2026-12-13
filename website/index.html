@@ -24,17 +24,17 @@
     <meta charset="UTF-8">
 </head>
 
-<div id="jermaDiv" style="display: none;">
-    <img id="jermaPhoto" src="https://i.imgflip.com/5euzvk.png">
-    <audio id="jermaSound" src="/assets/audio/fnaf_scare.ogg"></audio>
-</div>
-
-<div id="crtDiv" class="crt"></div>
-<header>
-    <component-navbar></component-navbar>
-</header>
-
 <body class="nav-spacing">
+    <div id="jermaDiv" style="display: none;">
+        <img id="jermaPhoto" src="https://i.imgflip.com/5euzvk.png">
+        <audio id="jermaSound" src="/assets/audio/fnaf_scare.ogg"></audio>
+    </div>
+
+    <div id="crtDiv" class="crt"></div>
+    <header>
+        <component-nav></component-nav>
+    </header>
+
     <div class="flex-row center-premium">
         <section-sidebar id="sidebar">
             <section class="cardBox flickerIn glow margin-1">
@@ -143,8 +143,9 @@
                     <p><a href="https://docs.ivorylotus.dev">My obsidian</a></p>
                     <br>
                     <a href="https://hotlinewebring.club/ivorylotus/previous"><--- </a>
-                    <a href="https://hotlinewebring.club">super awesome cool webring (its a bit broken,sorry)</a>
-                    <a href="https://hotlinewebring.club/ivorylotus/next">---></a>
+                            <a href="https://hotlinewebring.club">super awesome cool webring (its a bit
+                                broken,sorry)</a>
+                            <a href="https://hotlinewebring.club/ivorylotus/next">---></a>
                 </div>
                 <div>
                     <p>Inspired by: </p>
@@ -159,7 +160,7 @@
 
 <div>
     <!-- Order V important!!!! (hi random stranger!! :3) -->
-     <script src="assets/scripts/componentloader.js" type="module"></script>
+    <script src="assets/scripts/components.js"></script>
     <!-- <script src="assets/scripts/startup-flicker.js"></script> -->
     <script src="assets/scripts/quoter.js"></script>
     <script src="assets/scripts/slowWriter.js"></script>
