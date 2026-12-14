@@ -3,8 +3,8 @@
 
 <head>
     <title>Firdge</title>
-    <meta property="og:title"  content="WEBISTE????????"/>
-    <meta property="og:description" content="Yo dude look at this"/>
+    <meta property="og:title" content="WEBISTE????????" />
+    <meta property="og:description" content="Yo dude look at this" />
     <meta property="og:url" content="https://ivorylotus.dev" />
     <meta property="og:site_name" content="The webbed site of ivory">
     <meta name="theme-color" content="#43B581" />
@@ -13,27 +13,34 @@
     <meta property="og:image:url" content="https://ivorylotus.dev/assets/images/og-img.jpeg" />
     <meta property="og:image:secure_url" content="https://ivorylotus.dev/assets/images/og-img.jpeg" />
     <meta property="og:image:type" content="image/jpeg" />
-    
+
     <link rel="shortcut icon" href="/assets/images/icon.gif" type="image/x-icon">
     <link rel="stylesheet" href="/assets/styles/style.css">
     <link rel="stylesheet" href="/assets/styles/classes.css">
     <link rel="stylesheet" href="/assets/styles/reactivity.css">
     <link rel="stylesheet" href="/assets/styles/animations.css">
-    
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="assets/scripts/components.js"></script>
 </head>
 
-<div id="crtDiv" class="crt"></div>
-<nav id="nav" class="cardBox flickerIn">
-    <a href="/"><b>Homepage</b></a>
-    <p>|</p>
-    <a href="/pages/music.html"><b>Music thingies</b></a>
-    <p>|</p>
-    <a href="/pages/photo-album.html"><b>Photography!</b></a>
-</nav>
-
 <body class="nav-spacing">
-    <img class="centered margin-top-1" style="width: 100%; height: 90%; margin-top: 1em;" src="../assets/images/PVZ_fridge.png">
+    <div id="crtDiv" class="crt"></div>
+    <header>
+        <component-nav>
+            <nav class="cardBox">
+                <a href="/"><b>Homepage</b></a>
+                <p>|</p>
+                <a href="/pages/music.html"><b>Music thingies</b></a>
+                <p>|</p>
+                <a href="/pages/photo-album.html"><b>Photography!</b></a>
+            </nav>
+        </component-nav>
+    </header>
+
+    <img class="centered margin-top-1" style="width: 100%; height: 90%; margin-top: 1em;"
+        src="/assets/images/PVZ_fridge.png">
 </body>
+
 </html>

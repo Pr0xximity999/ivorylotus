@@ -16,14 +16,15 @@
     <meta property="og:image:type" content="image/jpeg" />
 
     <link rel="shortcut icon" href="/assets/images/icon.gif" type="image/x-icon">
+    <link rel="stylesheet" href="/assets/styles/reactivity.css">
     <link rel="stylesheet" href="/assets/styles/style.css">
     <link rel="stylesheet" href="/assets/styles/classes.css">
-    <link rel="stylesheet" href="/assets/styles/reactivity.css">
     <link rel="stylesheet" href="/assets/styles/animations.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
 
     <script src="assets/scripts/components.js"></script>
+    <script src="assets/scripts/script.js"></script>
 </head>
 
 <body class="nav-spacing">
@@ -47,28 +48,21 @@
 
     <div class="flex-row center-premium">
         <section-sidebar id="sidebar">
-            <section class="cardBox flickerIn glow margin-1">
+            <section class="cardBox flickerIn  margin-1">
                 <h1 id="sideBarLeftTitle">W sidebar</h1>
                 <ul>
-                    <li>Hi</li>
+                    <li>Hi <cat-1 /></li>
                 </ul>
             </section>
-            <section id="toDoList" class="cardBox flickerIn glow margin-1">
-                <h1>TODO List:</h1>
-                <p>Some stuff im probably going to put onto here (or not lol)</p>
-                <br>
+            <section id="toDoList" class="cardBox flickerIn margin-1">
+                <h1>The aspiration corner</h1>
                 <ul>
-                    <li><b class="glitchText">DONE |</b> Find a good font to use lol</li>
-                    <li><b class="glitchText">DONE |</b> blog page</li>
+                    <li><b class="glitchText">DONE |</b> Find a good font to use</li>
                     <li><b class="glitchText">DONE |</b> Mobile support</li>
                     <li><b class="glitchText">DONE |</b>A pretty quotes block with animation</li>
-                    <li><b class="glitchText">IN PROGRESS |</b>A changelog place</li>
                     <li><b class="glitchText">IN PROGRESS |</b>A page for my photos</li>
-                    <li>Some place to put my updates on (probably also the blog page lol)</li>
                     <li>A daily user counter</li>
                     <li>An about me page</li>
-                    <li>Improve the styling</li>
-                    <li>A place to post pictures ive made</li>
                     <li>Some button that pulls up a funny image or meme</li>
                     <li>etc</li>
                 </ul>
@@ -76,47 +70,40 @@
         </section-sidebar>
         <div id="pageBody">
             <div id="topRow">
-                <section class="flex-row">
-                    <section class="cardBox flickerIn glow flex-column">
+                <section-topleft>
+                    <fieldset class="cardBox flickerIn flex-column">
+                        <legend>Introduction</legend>
                         <h1>Hellooo</h1>
-                        <p>Welcome to my amazing website!!!</p>
-                        <p>It's fully made from pure HTML/CSS/JS with no stinky frameworks because i am sadistic and
-                            evil.</p>
-                        <a href="pages/fridge.html">Click for cool plant in fridge</a><br>
-                        <button id="jermaButton" onclick="{
-    
-                                // Show him and play his noise
-                                var jermaDiv = document.getElementById('jermaDiv')
-                                jermaDiv.style.display = 'block';
-                                document.getElementById('jermaSound').play()
-    
-                                // Remove all evidence
-                                new Promise(resolve => setTimeout(resolve, '2000')).then(() =>{
-                                    document.getElementById('jermaSound').remove();
-                                    document.getElementById('jermaDiv').remove();
-                                    document.getElementById('jermaButton').remove();
-                                });
-                                }">Button that does something</button>
-                    </section>
-                </section>
-                <section class="margin-top-1 margin-left-1">
-                    <div id="quoteDiv" class="cardBox flickerIn glow">
-                        <h4 id="quoteText" class="slowWriter">></h4>
-                    </div>
-                    <div id="poopStoneDiv" class="cardBox flickerIn glow margin-top-1">
+                        <p>Welcome to my amazing website!!!<br><br>
+                            It's fully made from pure HTML/CSS/JS with no stinky frameworks
+                            because i am sadistic and evil.<br>
+                            I am using Node to run this as a website.<cat-2 />
+                        </p>
+                        <a href="pages/fridge.html">Click for cool plant in fridge</a>
+                        <button id="jermaButton" onclick="showHim()">Button that does something</button>
+                    </fieldset>
+                </section-topleft>
+                <section-topright>
+                    <fieldset id="quoteDiv" class="cardBox flickerIn ">
+                        <legend>Quote</legend>
+                        <h4 id="quoteText" class="slowWriter"></h4>
+                    </fieldset>
+                    <fieldset id="noita" class="cardBox flickerIn margin-top-1">
+                        <legend>Noita!!</legend>
                         <h3>
-                            <a class="noGlitch" href="https://noita.wiki.gg/wiki/Kakkakikkare" target="_blank">NOITA
-                                POOP STONE</a>
+                            <a class="noGlitch" href="https://noita.wiki.gg/wiki/Kakkakikkare" target="_blank">
+                                NOITA POOP STONE
+                            </a>
                         </h3>
                         <img src="https://noita.wiki.gg/images/3/3d/Item_kakke.png" alt="Noita poop stone">
-                    </div>
-                </section>
+                    </fieldset>
+                </section-topright>
             </div>
             <section-aboutme>
-                <fieldset class="cardBox flickerIn glow margin-top-1 flex-row">
-                    <legend><b>About me</b></legend>
+                <fieldset class="cardBox flickerIn  margin-top-1 flex-row">
+                    <legend>About me</legend>
                     <div>
-                        <p class="newlineOnEnter"><b>Heya! I'm Ivory 🌻</b>
+                        <p class="multiline"><b>Heya! I'm Ivory 🌻</b>
                             I'm a comp-sci student and scp enjoyer.
 
                             I like to program and make my own stuffs even though i lack a lot of motivation a lot of
@@ -126,7 +113,7 @@
                         </p>
                     </div>
                     <div>
-                        <p class="newlineOnEnter">I made this website since ive seen a really cool one and wanted to
+                        <p class="multiline">I made this website since ive seen a really cool one and wanted to
                             make my own :3:3
                             Expect this site to change a lot since im constantly working on it, so the entire look can
                             suddenly change.
@@ -134,19 +121,24 @@
                     </div>
                 </fieldset>
             </section-aboutme>
-            <section-carrousel class="cardBox flickerIn glow margin-top-1 flex-column">
-                <h2>Some cool gifs(or not gifs) my friends told me to add :3</h2>
-                <div id="gifCarrouselContents">
-                    <script src="assets/scripts/imagedrawer.js" defer></script>
-                </div>
-                <p>^scrollbar^</p>
+            <section-carrousel>
+                <fieldset id="carrousel" class="cardBox flickerIn  margin-top-1 flex-column">
+                    <legend>image-carrousel</legend>
+                    <h2>Some cool gifs(or not gifs) my friends told me to add :3</h2>
+                    <div id="gifCarrouselContents">
+                        <script src="assets/scripts/imagedrawer.js" defer></script>
+                    </div>
+                    <p>^scrollbar^</p>
+                </fieldset>
             </section-carrousel>
-            <section-video class="cardBox flickerIn margin-top-1 glow flex-column">
-                <h1>Funny video i am in love with for no reason at all</h1>
-                <video style="max-width: 100%;" src="https://ichor.ivorylotus.dev/videos/current-meme.mp4"
-                    controls></video>
+            <section-video>
+                <fieldset class="cardBox flickerIn margin-top-1  flex-column">
+                    <legend>funnyvideo.mp4</legend>
+                    <video style="max-width: 100%;" src="https://ichor.ivorylotus.dev/videos/current-meme.mp4"
+                        controls></video>
+                </fieldset>
             </section-video>
-            <footer id="mainPageFooter" class="cardBox flickerIn glow margin-top-1 flex-row">
+            <footer id="mainPageFooter" class="cardBox flickerIn  margin-top-1 flex-row">
                 <div>
                     <p>Made by me :3</p>
                     <p><a href="https://github.com/Pr0xximity999">My Github!!!!!</a></p>
@@ -170,7 +162,7 @@
 
 <div>
     <!-- Order V important!!!! (hi random stranger!! :3) -->
-    <!-- <script src="assets/scripts/startup-flicker.js"></script> -->
+    <script src="assets/scripts/startup-flicker.js"></script>
     <script src="assets/scripts/quoter.js"></script>
     <script src="assets/scripts/slowWriter.js"></script>
 </div>

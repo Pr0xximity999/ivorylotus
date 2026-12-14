@@ -18,33 +18,38 @@
     <link rel="stylesheet" href="/assets/styles/style.css">
     <link rel="stylesheet" href="/assets/styles/classes.css">
     <link rel="stylesheet" href="/assets/styles/reactivity.css">
-        <link rel="stylesheet" href="/assets/styles/animations.css">
+    <link rel="stylesheet" href="/assets/styles/animations.css">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="assets/scripts/components.js"></script>
 </head>
 
-<nav id="nav" class="cardBox">
-    <a href="/"><b>Homepage</b></a>
-    <p>|</p>
-    <a href="/pages/music.html"><b>Music thingies</b></a>
-    <p>|</p>
-    <a href="/pages/photo-album.html"><b>Photography!</b></a>
-</nav>
 
 <body id="background" class="nav-spacing">
+    <header>
+        <component-nav>
+            <nav class="cardBox">
+                <a href="/"><b>Homepage</b></a>
+                <p>|</p>
+                <a href="/pages/music.html"><b>Music thingies</b></a>
+                <p>|</p>
+                <a href="/pages/photo-album.html"><b>Photography!</b></a>
+            </nav>
+        </component-nav>
+    </header>
+
 
     <div id="body" class="flex-column center-items">
-        <div class="cardBox fill-w">
+        <div class="cardBox w-100">
             <h1>Still a work in progress!</h1>
-            <p class="newlineOnEnter ascii-art">
- ╱|、
-(>  < 7       
-  、˜〵       
- じしˍ,)ノ    
-I am still working on the infrastructure to properly                 
-load images with metadata and a description from a central database!
-Check back in later to see if i made any progress~ (˵◝ ⩊  ◜˵マ                 </p>
+            <p class="multiline ascii-art">
+                .╱|、
+                (> < 7 
+                .、˜〵   
+                .じしˍ,)ノ I am still working on the infrastructure to properly load images with metadata and a
+                    description from a central database! Check back in later to see if i made any progress~<cat-1/>
+                    </p>
         </div>
         <div class="cardBox rounded margin-top-1" style="max-width: 50em;">
             <p>You may have this pretty photo, as a treat</p>
