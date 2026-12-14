@@ -66,7 +66,11 @@ min = above that value */
         margin-left: 0;
     }
 
-    #carrousel {
+    section-video{
+        width: 100%;
+    }
+
+    section-carrousel {
         width: 100%;
     }
 
