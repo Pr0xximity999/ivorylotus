@@ -23,7 +23,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
 
-    <link rel="preload" href="/assets/components/navbar.html" as="fetch" crossorigin="anonymous">
     <script src="assets/scripts/components.js"></script>
 </head>
 
@@ -35,7 +34,15 @@
 
     <div id="crtDiv" class="crt"></div>
     <header>
-        <component-nav></component-nav>
+        <component-nav>
+            <nav class="cardBox">
+                <a href="/"><b>Homepage</b></a>
+                <p>|</p>
+                <a href="/pages/music.html"><b>Music thingies</b></a>
+                <p>|</p>
+                <a href="/pages/photo-album.html"><b>Photography!</b></a>
+            </nav>
+        </component-nav>
     </header>
 
     <div class="flex-row center-premium">
