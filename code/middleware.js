@@ -1,6 +1,4 @@
 ﻿const utils = require("../code/utils/utilities.js");
-const fs = require("node:fs");
-const assets_directory = "./website/assets";
 
 let ip = "";
 let referer = "";

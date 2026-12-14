@@ -1,23 +1,52 @@
 /* Screen sizes
 max = below that vlue
 min = above that value */
+
+/* PC */
 @media screen and (min-width: 1100px) {
+    #pageBody {
+        width: 50em;
+        flex: 0 0 auto;
+        align-items: center;
+    }
+
     #topRow {
         display: flex;
         flex-direction: row;
-    }
-
-    #quoteAndStoneDiv {
-        max-width: 30%;
     }
 
     #docsThumbnail {
         max-width: 18em;
         height: fit-content;
     }
+
+    section-topleft {
+        width: 50%;
+    }
+
+    section-topright {
+        width: 50%;
+        margin-left: 1em;
+    }
+
+    #quoteDiv {
+        height: 44%;
+    }
+
+    #noita {
+        height: 50%;
+    }
+
 }
 
+/* Tablet (i think) */
 @media screen and (max-width: 1100px) {
+    #pageBody {
+        width: 50em;
+        flex: 0 0 auto;
+        align-items: center;
+    }
+
     #sidebar {
         display: none;
     }
@@ -27,39 +56,35 @@ min = above that value */
         flex-direction: column;
     }
 
-    #docsThumbnail {
-        max-width: 100%;
-    }
-
     #topRow {
         display: flex;
         flex-direction: column;
     }
 
-    #quoteAndStoneDiv {
+    section-topright {
+        margin-top: 1em;
         margin-left: 0;
     }
-}
 
-
-
-@media screen and (min-width: 900px) /*Mobile*/
-    {
-    #pageBody {
-        width: 50em;
-        flex: 0 0 auto;
-        align-items: center;
-    }
-}
-
-@media screen and (max-width: 900px) {
-    #pageBody {
+    section-video{
         width: 100%;
     }
 
-    #welcomeAndDocsDiv {
-        display: flex;
-        flex-direction: row;
+    section-carrousel {
+        width: 100%;
+    }
+
+    footer {
+        width: 100%;
+    }
+
+}
+
+
+/*Mobile*/
+@media screen and (max-width: 900px) {
+    #pageBody {
+        width: 100%;
     }
 
     #topRow {
