@@ -40,7 +40,7 @@ app.get('/404', (req, res) => {
 
 //Default
 app.use((req, res, next) => {
-    res.status(404).redirect('/404')
+    res.status(404).sendFile(path.join(__dirname, notfoundPath))
 })
 
 // start the Express server
