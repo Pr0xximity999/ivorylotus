@@ -108,9 +108,6 @@
      border: var(--border-style);
  }
 
- .largerPText {
-     font-size: 1.1rem;
- }
 
  .center-items {
      display: flex;
@@ -154,3 +151,7 @@
  h3 {
      animation: textShadow 1.6s infinite;
  }
+
+ .clickable {
+  cursor: pointer;
+}
