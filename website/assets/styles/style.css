@@ -1,12 +1,11 @@
-/* Variables */
 * {
   --bg-color: black;
   --c-hue: 110;
   --font-color: hsl(var(--c-hue), 100%, 59%);
   --card-color: hsl(var(--c-hue), 100%, 8%);
   --border-style: 3px solid var(--font-color);
+  box-sizing: border-box;
 }
-
 
 p,
 h1,
@@ -54,14 +53,18 @@ nav {
   display: inline;
   width: 100vw;
   height: 100vh;
-  top:0 ;
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 1000;
 }
 
-section-carrousel {
+#quoteText::before{
+  content: ">";
+}
+
+#carrousel {
   height: 20em;
 }
 
@@ -71,6 +74,23 @@ section-carrousel {
   contain: inline-size
 }
 
+legend::before{
+  content: "<";
+}
+legend::after{
+  content: "/>";
+}
+legend{
+  font-weight: bold;
+  background-color: var(--bg-color);
+}
+
+cat-1::before{
+  content: "(˵◝ ⩊ ◜˵マ";
+}
+cat-2::before{
+  content: "/ᐠ˵- ⩊ -˵マ";
+}
 
 
 /* Misc */
