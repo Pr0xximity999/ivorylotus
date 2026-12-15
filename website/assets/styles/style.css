@@ -85,11 +85,16 @@ legend{
   background-color: var(--bg-color);
 }
 
+span[nowrap]{
+  white-space: nowrap;
+}
 cat-1::before{
   content: "(˵◝ ⩊ ◜˵マ";
+  white-space: nowrap;
 }
 cat-2::before{
   content: "/ᐠ˵- ⩊ -˵マ";
+  white-space: nowrap;
 }
 
 
