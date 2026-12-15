@@ -74,6 +74,11 @@ nav {
   contain: inline-size
 }
 
+/* For the navbar */
+body{
+  margin-top: 5em; 
+}
+
 legend::before{
   content: "<";
 }

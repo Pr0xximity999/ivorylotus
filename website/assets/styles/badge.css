@@ -1,0 +1,136 @@
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a,
+ul,
+ol,
+li,
+legend {
+    font-family: "Roboto Mono", monospace;
+    color: var(--font-color);
+    text-shadow: 0px 0px 6px 3px var(--font-color);
+    margin: 0;
+    font-size: small;
+}
+
+#badge {
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    background-color: var(--card-color);
+    border: var(--border-style);
+    box-shadow: 0px 0px 9px 0px var(--font-color);
+
+    width: 88px;
+    height: 31px;
+
+}
+
+#text::after {
+    content: " Hivy :3";
+    animation: glitch-text1 10s infinite
+}
+
+@keyframes glitch-text1 {
+    0%,
+
+    15%,
+    21%,
+
+    24%,
+
+    45%,
+    51%,
+
+    55%,
+    61%,
+
+    85%,
+    91%,
+
+    93%,
+    96%,
+
+    100% {
+        content: " Hivy :3";
+    }
+
+    20% {
+        content: " Hivy!!! ";
+    }
+
+    25% {
+        content: " Hiv y:3";
+    }
+
+    26% {
+        content: " Hivyy:3";
+    }
+
+    27% {
+        content: " Hivyyy3";
+    }
+
+    28% {
+        content: " Hivyyyy";
+    }
+
+    50% {
+        content: " H_vy :3"
+    }
+
+    60% {
+        content: " hiVy :3";
+    }
+
+    90% {
+        content: " Hivy .3";
+    }
+
+    95% {
+        content: " Hivy :33";
+    }
+}
+
+
+.flicker {
+    animation: erratic-flicker 5s infinite;
+}
+
+@keyframes erratic-flicker {
+
+    0%,
+    19%,
+    21%,
+
+    23%,
+    25%,
+
+    53%,
+    56%,
+
+    79%,
+    91%,
+    100% {
+        opacity: 1;
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.16;
+    }
+
+    54% {
+        opacity: 0.05;
+    }
+
+    80%,
+    90% {
+        opacity: 0.2;
+    }
+}
