@@ -3,7 +3,7 @@
   --sat: 100%;
 }
 
-@supports (--hue: attr(data-hue number))
+/* @supports (--hue: attr(data-hue number))
 {
   :root[data-hue] {
     --hue: attr(data-hue number, var(--hue, 110));
@@ -12,7 +12,7 @@
   :root[data-sat] {
     --sat: attr(data-sat percentage, var(--sat, 100%));
   }
-}
+} */
 
 * {
   box-sizing: border-box;
