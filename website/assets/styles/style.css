@@ -1,10 +1,15 @@
+:root[data-hue] {
+  --data-hue: attr(data-hue type(<number>), 110);
+}
+
 * {
-  --bg-color: black;
-  --c-hue: 110;
-  --font-color: hsl(var(--c-hue), 100%, 59%);
-  --card-color: hsl(var(--c-hue), 100%, 8%);
-  --border-style: 3px solid var(--font-color);
   box-sizing: border-box;
+  --hue:var(--hue-override, var(--data-hue, 110));
+  --sat: 100%;
+  --bg-color: black;
+  --font-color: hsl(var(--hue), var(--sat), 59%);
+  --card-color: hsl(var(--hue), var(--sat), 8%);
+  --border-style: 3px solid var(--font-color);
 }
 
 p,
@@ -60,7 +65,7 @@ nav {
   z-index: 1000;
 }
 
-#quoteText::before{
+#quoteText::before {
   content: ">";
 }
 
@@ -75,29 +80,33 @@ nav {
 }
 
 /* For the navbar */
-body{
-  margin-top: 5em; 
+body {
+  margin-top: 5em;
 }
 
-legend::before{
+legend::before {
   content: "<";
 }
-legend::after{
+
+legend::after {
   content: "/>";
 }
-legend{
+
+legend {
   font-weight: bold;
   background-color: var(--bg-color);
 }
 
-span[nowrap]{
+span[nowrap] {
   white-space: nowrap;
 }
-cat-1::before{
+
+cat-1::before {
   content: "(˵◝ ⩊ ◜˵マ";
   white-space: nowrap;
 }
-cat-2::before{
+
+cat-2::before {
   content: "/ᐠ˵- ⩊ -˵マ";
   white-space: nowrap;
 }
