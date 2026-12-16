@@ -1,4 +1,4 @@
-function showHim(){
+function showHim() {
     // Show him and play his noise
     var jermaDiv = document.getElementById('jermaDiv')
     jermaDiv.style.display = 'block';
@@ -10,4 +10,14 @@ function showHim(){
         document.getElementById('jermaDiv').remove();
         document.getElementById('jermaButton').remove();
     });
+}
+
+function changeHue(){
+    const hueInput = document.getElementById("hue");
+    document.documentElement.setAttribute('data-hue', hueInput.value);
+}
+
+function changeSat(){
+    const satInput = document.getElementById("sat");
+    document.documentElement.setAttribute('data-sat', satInput.value + "%");
 }
