@@ -22,8 +22,9 @@
     <link rel="stylesheet" href="/assets/styles/animations.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 
-    <script src="assets/scripts/components.js"></script>
+    <script src="/assets/scripts/components.js"></script>
     <script src="assets/scripts/script.js"></script>
 </head>
 
@@ -67,6 +68,13 @@
                     <li>etc</li>
                 </ul>
             </section>
+            <section-colorpicker>
+                <fieldset class="cardBox flickerIn margin-top-1">
+                    <legend>page-colors</legend>
+                    <input id="hue" type="range" min="0" max="360" value="110" oninput="changeHue()"> <label for="hue"><b>Hue</b></label>
+                    <input id="sat" type="range" min="0" max="100" value="100" oninput="changeSat()"> <label for="sat"><b>Saturation</b></label>
+                </fieldset>
+            </section-colorpicker>
         </section-sidebar>
         <div id="pageBody">
             <section-quote>
@@ -83,7 +91,7 @@
                         <p>Welcome to my amazing website!!!<br><br>
                             It's fully made from pure HTML/CSS/JS with no stinky frameworks
                             because i am sadistic and evil.<br>
-                            I am using Node to run this as a website.<cat-2 />
+                            I am using Node to run this as a website. <cat-2 />
                         </p>
                         <a href="pages/fridge.html">Click for cool plant in fridge</a>
                         <button id="jermaButton" class="margin-top-1" onclick="showHim()">Button that does something</button>

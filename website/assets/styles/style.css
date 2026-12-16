@@ -1,10 +1,22 @@
+:root {
+  --hue: 110;
+  --sat: 100%;
+}
+
+:root[data-hue] {
+  --hue: attr(data-hue type(<number>), var(--hue, 110));
+}
+
+:root[data-sat] {
+  --sat: attr(data-sat type(<percentage>), var(--sat, 100%));
+}
+
 * {
-  --bg-color: black;
-  --c-hue: 110;
-  --font-color: hsl(var(--c-hue), 100%, 59%);
-  --card-color: hsl(var(--c-hue), 100%, 8%);
-  --border-style: 3px solid var(--font-color);
   box-sizing: border-box;
+  --bg-color: black;
+  --font-color: hsl(var(--hue), var(--sat), 59%);
+  --card-color: hsl(var(--hue), var(--sat), 8%);
+  --border-style: 3px solid var(--font-color);
 }
 
 p,
@@ -18,8 +30,9 @@ a,
 ul,
 ol,
 li,
-legend {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+legend,
+label {
+  font-family: "roboto mono", system-ui, -apple-system, sans-serif;
   color: var(--font-color);
   text-shadow: 0px 0px 6px 3px var(--font-color);
   margin: 0;
@@ -60,7 +73,7 @@ nav {
   z-index: 1000;
 }
 
-#quoteText::before{
+#quoteText::before {
   content: ">";
 }
 
@@ -75,29 +88,33 @@ nav {
 }
 
 /* For the navbar */
-body{
-  margin-top: 5em; 
+body {
+  margin-top: 5em;
 }
 
-legend::before{
+legend::before {
   content: "<";
 }
-legend::after{
+
+legend::after {
   content: "/>";
 }
-legend{
+
+legend {
   font-weight: bold;
   background-color: var(--bg-color);
 }
 
-span[nowrap]{
+span[nowrap] {
   white-space: nowrap;
 }
-cat-1::before{
+
+cat-1::before {
   content: "(˵◝ ⩊ ◜˵マ";
   white-space: nowrap;
 }
-cat-2::before{
+
+cat-2::before {
   content: "/ᐠ˵- ⩊ -˵マ";
   white-space: nowrap;
 }
