@@ -58,11 +58,9 @@ function flickerIn(element){
         
         // Apply new progress opacity
         element.style.opacity = Math.round(progress * rounding) / rounding;
-        element.setAttribute('data-hue', (255 / 1 * element.style.opacity ))
         
         if(tick >= 1)
         {
-            element.removeAttribute("data-hue");
             progress = 1;
             tick = 1;
             element.style.opacity = Math.round(progress * rounding) / rounding;

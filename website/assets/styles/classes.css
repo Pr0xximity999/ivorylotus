@@ -85,7 +85,7 @@
      box-shadow: 0px 0px 9px 0px var(--font-color);
  }
 
- /* @supports (--hue: attr(data-hue number)) {
+@supports (x: attr(x type(*))){
      .cardBox[data-hue] {
          --hue: attr(data-hue type(<number>), 110);
      }
@@ -93,7 +93,7 @@
      .cardBox[data-sat] {
          --sat: attr(data-sat type(<percentage>), 100%);
      }
- } */
+ }
 
 
  .gifCarrouselImage {
