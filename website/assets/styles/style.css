@@ -3,16 +3,26 @@
   --sat: 100%;
 }
 
-/* @supports (--hue: attr(data-hue number))
+@supports (x: attr(x type(*)))
 {
   :root[data-hue] {
     --hue: attr(data-hue number, var(--hue, 110));
   }
-  
+
   :root[data-sat] {
     --sat: attr(data-sat percentage, var(--sat, 100%));
   }
-} */
+
+  #colors-supported::after{
+    content: "yes";
+  }
+}
+@supports not (x: attr(x type(*)))
+{
+  #colors-supported::after{
+    content: "no";
+  }
+}
 
 * {
   box-sizing: border-box;
