@@ -6,11 +6,11 @@
 @supports (x: attr(x type(*)))
 {
   :root[data-hue] {
-    --hue: attr(data-hue number, var(--hue, 110));
+    --hue: attr(data-hue type(<number>), var(--hue, 110));
   }
 
   :root[data-sat] {
-    --sat: attr(data-sat percentage, var(--sat, 100%));
+    --sat: attr(data-sat type(<percentage>), var(--sat, 100%));
   }
 
   #colors-supported::after{
