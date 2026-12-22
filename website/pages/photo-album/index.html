@@ -47,8 +47,9 @@
         <div class="cardBox w-100">
             <h1>Photography!</h1>
             <p class="multiline">
-                On this page i show all my photos i have taken! 
-                I am still working on the styling of it all though, so it might look a little rough. Also, some photos might take a bit to load in so please be a liiiitle patient.
+                On this page i show all my photos i have taken!
+                I am still working on the styling of it all though, so it might look a little rough. Also, some photos
+                might take a bit to load in so please be a liiiitle patient.
 
                 Check back in later to see if i made any progress~ <cat-1 />
 
@@ -57,17 +58,19 @@
         </div>
 
         <!-- View photo section -->
-        <div id="view-photo-div" class="cardBox fixed-center" hidden>
-            <div id="view-photo-url-div" class="w-100">
-                <img id="view-photo-url" src="https://ichor.ivorylotus.dev/album/IMG_0324.JPG">
+        <dialog id="view-photo" class="cardBox" closedby="any">
+            <div class="w-100">
+                <img id="view-photo-img" src="https://ichor.ivorylotus.dev/album/IMG_0324.JPG">
             </div>
-            <div id="view-photo-data" class="flex-column">
-                <h1 id="view-photo-title">Placeholder</h1>
-                <p id="view-photo-description">Description</p>
-                <label id="view-photo-taken">Date</label>
+            <div id="view-photo-meta">
+                <div class="flex-column">
+                    <h1 id="view-photo-title">Placeholder</h1>
+                    <p id="view-photo-description">Description</p>
+                    <label id="view-photo-taken">Date</label>
+                </div>
+                <button id="view-photo-close" onclick="document.getElementById('view-photo').close()">Close</button>
             </div>
-            <button id="view-photo-close" class="w-100" onclick="document.getElementById('view-photo-div').hidden = true">Close</button>
-        </div>
+        </dialog>
 
         <!-- All photos section -->
         <div id="photo-album" class="margin-top-1">
