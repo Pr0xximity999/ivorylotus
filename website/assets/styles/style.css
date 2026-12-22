@@ -12,6 +12,7 @@
     --sat: attr(data-sat type(<percentage>), var(--sat, 100%));
   }
 
+
   #colors-supported::after {
     content: "yes";
   }
@@ -22,6 +23,7 @@
     content: "no";
   }
 }
+
 
 * {
   box-sizing: border-box;

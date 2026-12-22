@@ -22,7 +22,8 @@
     <link rel="stylesheet" href="/assets/styles/animations.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
 
     <script src="/assets/scripts/components.js"></script>
     <script src="assets/scripts/script.js"></script>
@@ -55,7 +56,8 @@
                     <li>Hi <cat-1 /></li>
                 </ul>
             </section>
-            <section id="toDoList" class="cardBox flickerIn margin-top-1">
+            <fieldset class="cardBox flickerIn margin-top-1">
+                <legend>todo</legend>
                 <h1>The aspiration corner</h1>
                 <ul>
                     <li><b class="glitchText">DONE |</b> Find a good font to use</li>
@@ -70,13 +72,21 @@
                     <li>More pages!</li>
                     <li>etc</li>
                 </ul>
-            </section>
+            </fieldset>
             <section-colorpicker>
                 <fieldset class="cardBox flickerIn margin-top-1">
                     <legend>page-colors</legend>
                     <label id="colors-supported">Browser support: </label>
-                    <input id="hue" type="range" min="0" max="360" value="110" oninput="changeHue()"> <label for="hue"><b>Hue</b></label>
-                    <input id="sat" type="range" min="0" max="100" value="100" oninput="changeSat()"> <label for="sat"><b>Saturation</b></label>
+                    <br>
+                    <label for="hue"><b>Hue: </b>
+                        <span id="hue-label">110</span>
+                    </label><br>
+                    <input id="hue" type="range" min="0" max="360" value="110" oninput="changeHue()">
+                    <br>
+                    <label for="sat"><b>Sat: </b>
+                        <span id="sat-label">100%</span>
+                    </label><br>
+                    <input id="sat" type="range" min="0" max="100" value="100" oninput="changeSat()">
                 </fieldset>
             </section-colorpicker>
         </section-sidebar>
@@ -98,7 +108,8 @@
                             I am using Node to run this as a website. <cat-2 />
                         </p>
                         <a href="pages/fridge.html">Click for cool plant in fridge</a>
-                        <button id="jermaButton" class="margin-top-1" onclick="showHim()">Button that does something</button>
+                        <button id="jermaButton" class="margin-top-1" onclick="showHim()">Button that does
+                            something</button>
                     </fieldset>
                 </section-welcome>
                 <section-noita>
@@ -117,13 +128,13 @@
                 <fieldset class="cardBox flickerIn  margin-top-1 flex-row">
                     <legend>About-me</legend>
                     <div>
-                        <p class="multiline"><b>Heya! I'm Ivory 🌻</b>
+                        <p class="multiline"><b>Hii hi hoi :3 I'm Ivory 🌻</b>
                             I'm a comp-sci student and scp enjoyer.
 
                             I like to program and make my own stuffs even though i lack a lot of motivation a lot of
                             times lol.
-                            I like to draw, crochet (still learning!), play the piano, <a href="/pages/photo-album">do a little photography</a> and read <span
-                                nowrap>^-^</span>
+                            I like to draw, crochet (still learning!), play the piano, <a href="/pages/photo-album">do a
+                                little photography</a> and read <span nowrap>^-^</span>
 
                         </p>
                     </div>
