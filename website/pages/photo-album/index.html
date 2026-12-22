@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="/assets/images/icon.gif" type="image/x-icon">
     <link rel="stylesheet" href="/assets/styles/style.css">
     <link rel="stylesheet" href="/assets/styles/classes.css">
-    <link rel="stylesheet" href="/assets/styles/reactivity.css">
+    <link rel="stylesheet" href="/assets/styles/photo-album.css">
     <link rel="stylesheet" href="/assets/styles/animations.css">
     <meta charset="UTF-8">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
@@ -29,7 +29,7 @@
 </head>
 
 
-<body id="background" class="nav-spacing">
+<body id="background" class="">
     <header>
         <component-nav>
             <nav class="cardBox">
@@ -69,20 +69,21 @@
             <button id="view-photo-close" class="w-100" onclick="document.getElementById('view-photo-div').hidden = true">Close</button>
         </div>
 
-        <div id="photo-album">
-            <div-photo id="placeholder-photo" hidden>
-                <section-photo class="cardBox flex-column margin-top-1">
+        <!-- All photos section -->
+        <div id="photo-album" class="margin-top-1">
+            <div-photo-outside id="placeholder-photo" hidden>
+                <section-photo class="cardBox">
                     <p-date id="taken_dt">Date: </p-date>
                     <hr class="w-100">
-                    <div-photo-content>
+                    <div-photo-inside>
                         <img id="url" src="https://ichor.ivorylotus.dev/album/IMG_0758_1.JPG?th=j">
                         <div class="flex-column">
                             <h1 id="title">Title</h1>
                             <p id="description">Description!</p>
                         </div>
-                    </div-photo-content>
+                    </div-photo-inside>
                 </section-photo>
-            </div-photo>
+            </div-photo-outside>
         </div>
     </div>
 
