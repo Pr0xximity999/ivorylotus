@@ -85,7 +85,7 @@
      box-shadow: 0px 0px 9px 0px var(--font-color);
  }
 
-@supports (x: attr(x type(*))){
+ @supports (x: attr(x type(*))) {
      .cardBox[data-hue] {
          --hue: attr(data-hue type(<number>), 110);
      }
@@ -112,6 +112,13 @@
      align-items: flex-start;
      width: fit-content;
      margin: 0 auto;
+ }
+
+ .fixed-center {
+     position: fixed;
+     left: 50%;
+     top: 50%;
+     transform: translate(-50%, -50%);
  }
 
  .flex-column {
