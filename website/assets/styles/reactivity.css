@@ -74,4 +74,35 @@ min = above that value */
     footer {
         width: 100%;
     }
+
+    #view-photo-url {
+        max-width: 90vw;
+        max-height: 90vh;
+        min-height: 0;
+    }
+
+    #photo-album {
+        padding: 0;
+    }
+
+    div-photo {
+        justify-content: center !important;
+
+        section-photo {
+            width: 90vw;
+            padding: 0.5em !important;
+
+        }
+
+        div-photo-content {
+            display: flex;
+            flex-direction: column !important;
+            padding: 0 !important;
+            text-align: center;
+        }
+
+        div {
+            margin: 0 !important;
+        }
+    }
 }
