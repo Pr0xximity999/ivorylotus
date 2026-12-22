@@ -15,9 +15,11 @@ function showHim() {
 function changeHue(){
     const hueInput = document.getElementById("hue");
     document.documentElement.setAttribute('data-hue', hueInput.value);
+    document.getElementById("hue-label").textContent = hueInput.value
 }
 
 function changeSat(){
     const satInput = document.getElementById("sat");
     document.documentElement.setAttribute('data-sat', satInput.value + "%");
+    document.getElementById("sat-label").textContent = satInput.value + "%"
 }
