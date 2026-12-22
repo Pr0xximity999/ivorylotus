@@ -7,18 +7,20 @@ function logVisit (req, res) {
     let subdirectory = req.url.split("/");
 
     //check if the subdirectory is a page or landingpage
-    if(['index.html', 'pages'].includes(subdirectory[1]))
+    if(['', 'pages'].includes(subdirectory[1]) || subdirectory[1][-1] == '')
     {
+        
         if(ip !== req.headers['x-forwarded-for'] || referer !== req.headers['referer'])
         {
             ip = req.headers['x-forwarded-for']
+            if(!ip) ip = req.ip.split(":")[3];
             referer = req.headers['referer']
             page = req.url
             console.log(
-                utils.GetFullDateTime() + ' | ' +
-                `Ip: ${ip} | ` +
-                `ref page: ${referer} | `+
-                `req page: ${page} | `);
+                `${utils.GetFullDateTime()}| ` +
+                `[${ip}] ` +
+                `To: ${referer} | `+
+                `From: ${page}`);
         }
     }
 }
