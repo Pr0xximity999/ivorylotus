@@ -1,4 +1,3 @@
-
 async function LoadPhoto(id) {
     try {
         const photo = await fetch("https://ori.ivorylotus.dev/photo/" + id)
@@ -7,14 +6,14 @@ async function LoadPhoto(id) {
 
         const photo_element = document.getElementById("view-photo")
         
-        photo_element.querySelector("#title").textContent = photo.title
-        photo_element.querySelector("#description").textContent = photo.description
-        photo_element.querySelector("#url").src = photo.url + "?th=w"
-        photo_element.querySelector("#url").loading = "lazy"
-        photo_element.querySelector("#taken_dt").textContent = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt))
+        document.getElementById("view-photo-title").textContent = photo.title
+        document.getElementById("view-photo-description").textContent = photo.description
+        document.getElementById("view-photo-img").src = photo.url
+        document.getElementById("view-photo-img").loading = "lazy"
+        document.getElementById("view-photo-taken").textContent = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt))
         photos_collection.appendChild(photo_element);
 
-        const main = photo_element.querySelector("section-photo")
+        const main = document.getElementById("section-photo")
         main.classList.add("clickable")
         main.onclick = () => {
             document.getElementById("view-photo").showModal()
@@ -41,4 +40,7 @@ function GetURLParameter(sParam) {
             return sParameterName[1];
         }
     }
-}​
+}
+
+const id = GetURLParameter("photoId")
+await LoadPhoto(id)
