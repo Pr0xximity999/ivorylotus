@@ -22,8 +22,8 @@ p-date {
 /* PC */
 @media screen and (width >=900px) {
   section-photo-single {
-    
-    img{
+
+    img {
       width: 100%;
       height: auto;
     }
@@ -111,14 +111,15 @@ p-date {
 
 /* Phone */
 @media screen and (width < 900px) {
-    section-photo-single {
-    img{
-      width: 150vw;
+  section-photo-single {
+    img {
+      width: 80vh;
       height: auto;
     }
   }
+
   #view-photo-img {
-    max-width: 85vw;
+    max-width: 95vw;
     max-height: 90vh;
     min-height: 0;
   }

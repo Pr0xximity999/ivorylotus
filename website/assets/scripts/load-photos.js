@@ -16,14 +16,14 @@ try {
         photo_elementC.querySelector("#title").textContent = photo.title
         photo_elementC.querySelector("#description").textContent = photo.description
         photo_elementC.querySelector("#link").href = `/pages/photo-album/view/${photo.id}`
-        photo_elementC.querySelector("#url").src = photo.url + "?th=w"
-        photo_elementC.querySelector("#url").loading = "lazy"
         photo_elementC.querySelector("#taken_dt").textContent = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt))
         photos_collection.appendChild(photo_elementC);
-
-        const main = photo_elementC.querySelector("section-photo")
-        main.classList.add("clickable")
-        main.onclick = () => {
+        
+        const url = photo_elementC.querySelector("#url")
+        url.src = photo.url + "?th=w"
+        url.loading = "lazy"
+        url.classList.add("clickable")
+        url.onclick = () => {
             document.getElementById("view-photo").showModal()
 
             // Data view
