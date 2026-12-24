@@ -7,6 +7,13 @@ section-photo {
   flex-direction: column;
 }
 
+section-photo-single {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+}
+
 p-date {
   width: 100%;
   text-align: center;
@@ -14,6 +21,14 @@ p-date {
 
 /* PC */
 @media screen and (width >=900px) {
+  section-photo-single {
+    
+    img{
+      width: 100%;
+      height: auto;
+    }
+  }
+
   #photo-album {
     width: 100%;
     max-width: 150em;
@@ -96,6 +111,12 @@ p-date {
 
 /* Phone */
 @media screen and (width < 900px) {
+    section-photo-single {
+    img{
+      width: 150vw;
+      height: auto;
+    }
+  }
   #view-photo-img {
     max-width: 85vw;
     max-height: 90vh;

@@ -40,16 +40,17 @@
             </nav>
         </component-nav>
     </header>
-
-    <section id="view-photo" class="cardBox" closedby="any">
-        <div class="w-100">
-            <img id="view-photo-img" src="{{url}}">
-        </div>
+    <section-photo-single class="cardBox margin-bottom-1" closedby="any">
         <div class="flex-column">
             <h1 id="view-photo-title">{{title}}</h1>
             <p id="view-photo-description">{{description}}</p>
             <label id="view-photo-taken">{{taken_dt}}</label>
         </div>
-    </section>
+    </section-photo-single>
+
+    <section-photo-single class="cardBox" closedby="any">
+        <img src="{{url}}">
+
+    </section-photo-single>
 </body>
 </html>
