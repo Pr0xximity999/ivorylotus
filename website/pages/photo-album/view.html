@@ -4,14 +4,14 @@
 <head>
     <title>WEBISTE</title>
     <meta property="og:title" content="WEBISTE????????" />
-    <meta property="og:description" content="Photography, done by Me :3" />
+    <meta property="og:description" content="{{description}}" />
     <meta property="og:url" content="https://ivorylotus.dev" />
     <meta property="og:site_name" content="The webbed site of ivory">
     <meta name="theme-color" content="#43B581" />
 
-    <meta property="og:image" content="https://ivorylotus.dev/assets/images/og-img.jpeg" />
-    <meta property="og:image:url" content="https://ivorylotus.dev/assets/images/og-img.jpeg" />
-    <meta property="og:image:secure_url" content="https://ivorylotus.dev/assets/images/og-img.jpeg" />
+    <meta property="og:image" content="{{url}}" />
+    <meta property="og:image:url" content="{{url}}" />
+    <meta property="og:image:secure_url" content="{{url}}" />
     <meta property="og:image:type" content="image/jpeg" />
 
     <link rel="shortcut icon" href="/assets/images/icon.gif" type="image/x-icon">
@@ -43,15 +43,13 @@
 
     <section id="view-photo" class="cardBox" closedby="any">
         <div class="w-100">
-            <img id="view-photo-img">
+            <img id="view-photo-img" src="{{url}}">
         </div>
         <div class="flex-column">
-            <h1 id="view-photo-title">Placeholder</h1>
-            <p id="view-photo-description">Description</p>
-            <label id="view-photo-taken">Date</label>
+            <h1 id="view-photo-title">{{title}}</h1>
+            <p id="view-photo-description">{{description}}</p>
+            <label id="view-photo-taken">{{taken_dt}}</label>
         </div>
     </section>
-
-    <script src="/assets/scripts/load-photo.js" type="module"></script>
 </body>
 </html>

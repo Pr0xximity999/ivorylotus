@@ -15,7 +15,7 @@ try {
         photo_elementC.querySelector("#photo-id").textContent = photo.id
         photo_elementC.querySelector("#title").textContent = photo.title
         photo_elementC.querySelector("#description").textContent = photo.description
-        photo_elementC.querySelector("#link").href = `/pages/photo-album/view.html?photoId=${photo.id}`
+        photo_elementC.querySelector("#link").href = `/pages/photo-album/view/${photo.id}`
         photo_elementC.querySelector("#url").src = photo.url + "?th=w"
         photo_elementC.querySelector("#url").loading = "lazy"
         photo_elementC.querySelector("#taken_dt").textContent = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt))
