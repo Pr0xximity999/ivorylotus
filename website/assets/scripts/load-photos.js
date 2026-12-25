@@ -5,6 +5,7 @@ try {
     photos.sort((a, b) => a.taken_dt < b.taken_dt ? 1 : -1)
     const photos_collection = document.getElementById("photo-album");
     const photo_element = document.getElementById("placeholder-photo");
+    photo_element.style.removeProperty("display");
 
     photos.forEach((photo, i) => {
         const photo_elementC = photo_element.cloneNode(true);
@@ -15,7 +16,7 @@ try {
         photo_elementC.querySelector("#photo-id").textContent = photo.id
         photo_elementC.querySelector("#title").textContent = photo.title
         photo_elementC.querySelector("#description").textContent = photo.description
-        photo_elementC.querySelector("#link").href = `/pages/photo-album/view/${photo.id}`
+        photo_elementC.querySelector("#link").href = `/photo-album/view/${photo.id}`
         photo_elementC.querySelector("#taken_dt").textContent = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt))
         photos_collection.appendChild(photo_elementC);
         

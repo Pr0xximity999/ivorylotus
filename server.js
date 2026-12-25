@@ -18,7 +18,7 @@ app.use((req, res, next) => {
 
     //check if the subdirectory is a page or landingpage
     //Prevents running these methods for every asset that's loaded
-    if (req.url === '/' || ['pages'].includes(subdirectory[1])) {
+    if (req.url === '/' || !['assets', 'badge'].includes(subdirectory[1])) {
         logVisit(req, res);
     }
     next();
@@ -26,14 +26,14 @@ app.use((req, res, next) => {
 app.use(express.static("./website"));
 
 //Photo inspector
-app.get('/pages/photo-album/view/:id', (req, res) => {
+app.get('/photo-album/view/:id', (req, res) => {
     ViewPhoto(res, req.params["id"].toString())
 })
 
 
 // Not found location
 app.get('/404', (req, res) => {
-    res.sendFile(path.join(__dirname, "./website/pages/404.html"))
+    res.sendFile(path.join(__dirname, "./website/404.html"))
 })
 
 

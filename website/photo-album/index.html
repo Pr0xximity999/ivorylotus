@@ -24,7 +24,7 @@
         rel="stylesheet">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/assets/scripts/components.js"></script>
+    <script src="/assets/scripts/components.js" defer></script>
 </head>
 
 
@@ -34,7 +34,7 @@
             <nav class="cardBox">
                 <a href="/"><b>Homepage</b></a>
                 <p>|</p>
-                <a href="/pages/music.html"><b>Music thingies</b></a>
+                <a href="/pages/music.html"><b>Music</b></a>
                 <p>|</p>
                 <a href="/pages/photo-album.html"><b>Photography!</b></a>
             </nav>
@@ -73,7 +73,7 @@
 
         <!-- All photos section -->
         <div id="photo-album" class="margin-top-1">
-            <div-photo-outside id="placeholder-photo" hidden>
+            <div-photo-outside id="placeholder-photo" style="display: none;">
                 <section-photo class="cardBox">
                     <input hidden id="photo-id">
                     <p-date id="taken_dt">Date: </p-date>

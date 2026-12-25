@@ -2,7 +2,7 @@ import fs from 'fs';
 import { JSDOM } from 'jsdom';
 
 export async function ViewPhoto(res, id) {
-    fs.readFile("website/pages/photo-album/view.html", "utf8", async (err, data) => {
+    fs.readFile("website/photo-album/view.html", "utf8", async (err, data) => {
         if (err) {
             console.error("Loading photo failed!: " + err);
             res.status(404).redirect('/404');
