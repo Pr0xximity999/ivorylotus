@@ -24,8 +24,7 @@
         rel="stylesheet">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/assets/scripts/script.js"></script>
-    <script src="/assets/scripts/components.js"></script>
+    <script src="/assets/scripts/components.js" defer></script>
 </head>
 
 
@@ -35,7 +34,7 @@
             <nav class="cardBox">
                 <a href="/"><b>Homepage</b></a>
                 <p>|</p>
-                <a href="/pages/music.html"><b>Music thingies</b></a>
+                <a href="/pages/music.html"><b>Music stuffs</b></a>
                 <p>|</p>
                 <a href="/pages/photo-album.html"><b>Photography!</b></a>
             </nav>
@@ -53,14 +52,14 @@
 
                 Check back in later to see if i made any progress~ <cat-1 />
 
-                <b>Pro tip:</b> Click on an item to view the photo in a higher resolution!!
+                <b>Pro tip:</b> Click on a photo to view the photo in a higher resolution, or go to the standalone page to see it in full size!
             </p>
         </div>
 
         <!-- View photo section -->
         <dialog id="view-photo" class="cardBox" closedby="any">
             <div class="w-100">
-                <img id="view-photo-img" src="https://ichor.ivorylotus.dev/album/IMG_0324.JPG">
+                <img id="view-photo-img">
             </div>
             <div id="view-photo-meta">
                 <div class="flex-column">
@@ -68,23 +67,23 @@
                     <p id="view-photo-description">Description</p>
                     <label id="view-photo-taken">Date</label>
                 </div>
-                <button id="view-photo-close" onclick="document.getElementById('view-photo').close()">Close</button>
+                <button id="view-photo-close" onclick="document.getElementById('view-photo-img').src = '';document.getElementById('view-photo').close()">Close</button>
             </div>
         </dialog>
 
         <!-- All photos section -->
         <div id="photo-album" class="margin-top-1">
-            <div-photo-outside id="placeholder-photo" hidden>
+            <div-photo-outside id="placeholder-photo" style="display: none;">
                 <section-photo class="cardBox">
                     <input hidden id="photo-id">
                     <p-date id="taken_dt">Date: </p-date>
                     <hr class="w-100">
                     <div-photo-inside>
-                        <img id="url" src="https://ichor.ivorylotus.dev/album/IMG_0758_1.JPG?th=j">
+                        <img id="url">
                         <div class="flex-column">
                             <h1 id="title">Title</h1>
                             <p id="description">Description!</p>
-                            <a id="link">Click here for seperate page</a>
+                            <a id="link">Click here for a standalone page</a>
                         </div>
                     </div-photo-inside>
                 </section-photo>

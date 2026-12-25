@@ -17,7 +17,7 @@ function logVisit (req, res) {
             referer = req.headers['referer']
             page = req.url
             console.log(
-                `${utils.GetFullDateTime()}| ` +
+                `${utils.GetFullDateTime()} ` +
                 `[${ip}] ` +
                 `To: ${referer} | `+
                 `From: ${page}`);
