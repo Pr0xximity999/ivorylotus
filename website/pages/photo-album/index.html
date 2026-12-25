@@ -24,7 +24,6 @@
         rel="stylesheet">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/assets/scripts/script.js"></script>
     <script src="/assets/scripts/components.js"></script>
 </head>
 
@@ -60,7 +59,7 @@
         <!-- View photo section -->
         <dialog id="view-photo" class="cardBox" closedby="any">
             <div class="w-100">
-                <img id="view-photo-img" src="https://ichor.ivorylotus.dev/album/IMG_0324.JPG">
+                <img id="view-photo-img">
             </div>
             <div id="view-photo-meta">
                 <div class="flex-column">
@@ -68,7 +67,7 @@
                     <p id="view-photo-description">Description</p>
                     <label id="view-photo-taken">Date</label>
                 </div>
-                <button id="view-photo-close" onclick="document.getElementById('view-photo').close()">Close</button>
+                <button id="view-photo-close" onclick="document.getElementById('view-photo-img').src = '';document.getElementById('view-photo').close()">Close</button>
             </div>
         </dialog>
 

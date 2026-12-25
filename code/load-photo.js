@@ -19,6 +19,7 @@ export async function ViewPhoto(res, id) {
                 '{{title}}': photo.title,
                 '{{description}}': photo.description,
                 '{{url}}': photo.url,
+                '{{url.thumbnail}}': photo.url + "?th=w",
                 '{{taken_dt}}': `Taken at ${taken_dt}`
             };
 
