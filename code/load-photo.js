@@ -1,11 +1,12 @@
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
-import probe from 'probe-image-size'
+import sharp from 'sharp';
 
 
 export async function ViewPhoto(req, res) {
     const id = req.params["id"].toString();
-    const user_agent = req.headers["user-agent"];
+    const user_agent = req.headers["user-agent"] ?? "";
+
     fs.readFile("website/photo-album/view.html", "utf8", async (err, data) => {
         if (err) {
             console.error("Loading photo failed!: " + err);
@@ -25,7 +26,14 @@ export async function ViewPhoto(req, res) {
                 url_thumb += "?th=w"
                 url_card = "summary"
             }
-            const img_props = await probe(url_thumb)
+
+            // Process image dimensions in case of landscape rotations
+            const image_res = await fetch(url_thumb);
+            if (!image_res.ok) throw new Error(`Photo fetching for metadata failed: ${photo_res.status}`);
+            const image_meta = await sharp(Buffer.from(await image_res.arrayBuffer())).metadata();
+            const is_sideways = image_meta.orientation >= 5;
+            const image_width = is_sideways ? image_meta.height : image_meta.width;
+            const image_height = is_sideways ? image_meta.width : image_meta.height;
 
 
             // List of replacements
@@ -35,7 +43,9 @@ export async function ViewPhoto(req, res) {
                 '{{url}}': photo.url,
                 '{{url.thumbnail}}': encodeURI(url_thumb),
                 '{{url.card}}': url_card,
-                '{{url.mime}}': img_props["mime"],
+                '{{url.width}}': image_width,
+                '{{url.height}}': image_height,
+                '{{url.mime}}': `image/${image_meta.format}`,
                 '{{taken_dt}}': `Taken at ${taken_dt}`
             };
 
