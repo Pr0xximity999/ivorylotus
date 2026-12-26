@@ -17,8 +17,8 @@ function logVisit(req, res) {
         console.log(
             `${utils.GetFullDateTime()} ` +
             `[${ip}] ` +
-            `To: ${referer} | ` +
-            `From: ${page} | ` +
+            `To: ${page} | ` +
+            `From: ${referer} | ` +
             `Agent: ${agent}`);
     }
 }

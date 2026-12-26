@@ -1,7 +1,9 @@
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
 
-export async function ViewPhoto(res, id) {
+export async function ViewPhoto(req, res) {
+    const id = req.params["id"].toString();
+    const agent = req.headers["user-agent"];
     fs.readFile("website/photo-album/view.html", "utf8", async (err, data) => {
         if (err) {
             console.error("Loading photo failed!: " + err);
@@ -14,12 +16,22 @@ export async function ViewPhoto(res, id) {
                 .then(res => res.json());
             const taken_dt = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt));
 
+            // Some user agents get the big image, while some would trip over large images
+            let url_thumb = photo.url;
+            let url_card = "summary_large_image;"
+            if(!agent.toLowerCase().includes("discord"))
+            {
+                url_thumb += "?th=w"
+                url_card = "summary"
+            }
+            
             // List of replacements
             var replacements = {
                 '{{title}}': photo.title,
                 '{{description}}': photo.description,
                 '{{url}}': photo.url,
-                '{{url.thumbnail}}': encodeURI(photo.url)+ "?th=w",
+                '{{url.thumbnail}}': encodeURI(url_thumb),
+                '{{url.card}}': url_card,
                 '{{taken_dt}}': `Taken at ${taken_dt}`
             };
 

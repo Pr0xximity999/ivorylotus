@@ -27,7 +27,7 @@ app.use(express.static("./website"));
 
 //Photo inspector
 app.get('/photo-album/view/:id', (req, res) => {
-    ViewPhoto(res, req.params["id"].toString())
+    ViewPhoto(req, res)
 })
 
 
