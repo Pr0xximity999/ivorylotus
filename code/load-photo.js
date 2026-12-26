@@ -20,12 +20,12 @@ export async function ViewPhoto(req, res) {
             const taken_dt = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt));
 
             // Some user agents get the big image, while some would trip over large images
-            let url_thumb = photo.url;
-            let url_card = "summary_large_image"
-            if (!user_agent.toLowerCase().includes("discord")) {
-                url_thumb += "?th=w"
-                url_card = "summary"
-            }
+            const big_image_agents = ["discord"];
+            const is_big = big_image_agents.some(agent => user_agent.toLowerCase().includes(agent));
+
+            const url_thumb = is_big ? photo.url : `${photo.url}?th=w`;
+            const url_card = is_big ? "summary_large_image" : "summary";
+
 
             // Process image dimensions in case of landscape rotations
             const image_res = await fetch(url_thumb);
