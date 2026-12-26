@@ -21,11 +21,11 @@ export async function ViewPhoto(req, res) {
 
             // Some user agents get the big image, while some would trip over large images
             let url_thumb = photo.url + "?th=w";
-            let url_card = "sumamry"
+            let url_card = "summary"
             const allowed_agents = ["discord", "telegram"]
             allowed_agents.forEach(elem => {
                 if (user_agent.toLowerCase().includes(elem)) {
-                    url_thumb += photo.url 
+                    url_thumb = photo.url 
                     url_card = "summary_large_image"
                 }  
             });
