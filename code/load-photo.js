@@ -41,6 +41,8 @@ export async function ViewPhoto(req, res) {
                 '{{taken_dt}}': `Taken at ${taken_dt}`
             };
 
+            console.log(replacements);
+
             // Setup the replacer function
             var keys = Object.keys(replacements);
             var regex = new RegExp(keys.join('|'), 'g');
