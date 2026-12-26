@@ -18,7 +18,7 @@ app.use((req, res, next) => {
 
     //check if the subdirectory is a page or landingpage
     //Prevents running these methods for every asset that's loaded
-    if (req.url === '/' || !['assets', 'badge'].includes(subdirectory[1])) {
+    if (!['assets', 'badge'].includes(subdirectory[1])) {
         logVisit(req, res);
     }
     next();
