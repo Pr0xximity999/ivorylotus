@@ -20,7 +20,7 @@ export async function ViewPhoto(req, res) {
 
             // Some user agents get the big image, while some would trip over large images
             let url_thumb = photo.url;
-            let url_card = "summary_large_image;"
+            let url_card = "summary_large_image"
             if (!user_agent.toLowerCase().includes("discord")) {
                 url_thumb += "?th=w"
                 url_card = "summary"
