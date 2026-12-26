@@ -1,9 +1,9 @@
 {
-  "name": "blog",
-  "version": "1.0.0",
-  "description": "This is uhhhh  \r uhhhhhh   \r uhhhhhhhhhhhhmmmm   \r yeag",
+  "name": "Ivorylotus",
+  "version": "2.1.0",
+  "description": "Webbed site! :3",
   "main": "index.html",
-  "author": "",
+  "author": "Ivory",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",
