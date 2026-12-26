@@ -3,6 +3,7 @@
 let ip = "";
 let referer = "";
 let page = "";
+let agent = "";
 
 function logVisit(req, res) {
 
@@ -10,14 +11,14 @@ function logVisit(req, res) {
         ip = req.headers['x-forwarded-for'];
         referer = req.headers['referer'];
         page = req.url;
-        agent = req.header['user-agent'];
-
+        agent = req.headers['user-agent'];
+        
         if (!ip) ip = req.ip.split(":")[3];
         console.log(
             `${utils.GetFullDateTime()} ` +
             `[${ip}] ` +
             `To: ${referer} | ` +
-            `From: ${page} | ` + 
+            `From: ${page} | ` +
             `Agent: ${agent}`);
     }
 }
