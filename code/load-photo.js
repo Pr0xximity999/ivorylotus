@@ -1,9 +1,11 @@
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
+import probe from 'probe-image-size'
+
 
 export async function ViewPhoto(req, res) {
     const id = req.params["id"].toString();
-    const agent = req.headers["user-agent"];
+    const user_agent = req.headers["user-agent"];
     fs.readFile("website/photo-album/view.html", "utf8", async (err, data) => {
         if (err) {
             console.error("Loading photo failed!: " + err);
@@ -19,12 +21,13 @@ export async function ViewPhoto(req, res) {
             // Some user agents get the big image, while some would trip over large images
             let url_thumb = photo.url;
             let url_card = "summary_large_image;"
-            if(!agent.toLowerCase().includes("discord"))
-            {
+            if (!user_agent.toLowerCase().includes("discord")) {
                 url_thumb += "?th=w"
                 url_card = "summary"
             }
-            
+            const img_props = await probe(url_thumb)
+
+
             // List of replacements
             var replacements = {
                 '{{title}}': photo.title,
@@ -32,6 +35,9 @@ export async function ViewPhoto(req, res) {
                 '{{url}}': photo.url,
                 '{{url.thumbnail}}': encodeURI(url_thumb),
                 '{{url.card}}': url_card,
+                '{{url.width}}': img_props["width",
+                '{{url.height}}': img_props["height"],
+                '{{url.mime}}': img_props["mime"],
                 '{{taken_dt}}': `Taken at ${taken_dt}`
             };
 
