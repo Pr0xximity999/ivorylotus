@@ -35,8 +35,6 @@ export async function ViewPhoto(req, res) {
                 '{{url}}': photo.url,
                 '{{url.thumbnail}}': encodeURI(url_thumb),
                 '{{url.card}}': url_card,
-                '{{url.width}}': img_props["width"],
-                '{{url.height}}': img_props["height"],
                 '{{url.mime}}': img_props["mime"],
                 '{{taken_dt}}': `Taken at ${taken_dt}`
             };
