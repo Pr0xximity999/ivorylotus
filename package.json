@@ -1,6 +1,6 @@
 {
   "name": "Ivorylotus",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "description": "Webbed site! :3",
   "main": "index.html",
   "author": "Ivory",
@@ -13,7 +13,6 @@
     "jsdom": "^31.3.0",
     "node-fetch": "^3.3.2",
     "path": "^0.12.7",
-    "sharp": "^0.35.6",
     "xml-js": "^1.6.11"
   },
   "scripts": {

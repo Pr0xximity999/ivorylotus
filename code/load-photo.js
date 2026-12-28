@@ -1,6 +1,5 @@
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
-import sharp from 'sharp';
 
 
 export async function ViewPhoto(req, res) {
@@ -26,14 +25,8 @@ export async function ViewPhoto(req, res) {
             const url_thumb = is_big ? photo.url : `${photo.url}?th=w`;
             const url_card = is_big ? "summary_large_image" : "summary";
 
-
-            // Process image dimensions in case of landscape rotations
-            const image_res = await fetch(url_thumb);
-            if (!image_res.ok) throw new Error(`Photo fetching for metadata failed: ${photo_res.status}`);
-            const image_meta = await sharp(Buffer.from(await image_res.arrayBuffer())).metadata();
-            const is_sideways = image_meta.orientation >= 5;
-            const image_width = is_sideways ? image_meta.height : image_meta.width;
-            const image_height = is_sideways ? image_meta.width : image_meta.height;
+            const ext = new URL(photo.url).pathname.split('.').pop().toLowerCase();
+            const mime = ext === 'jpg' ? 'image/jpeg' : `image/${ext}`;
 
 
             // List of replacements
@@ -43,9 +36,7 @@ export async function ViewPhoto(req, res) {
                 '{{url}}': photo.url,
                 '{{url.thumbnail}}': encodeURI(url_thumb),
                 '{{url.card}}': url_card,
-                '{{url.width}}': image_width,
-                '{{url.height}}': image_height,
-                '{{url.mime}}': `image/${image_meta.format}`,
+                '{{url.mime}}': `image/${mime}`,
                 '{{taken_dt}}': `Taken at ${taken_dt}`
             };
 
