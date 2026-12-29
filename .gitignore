@@ -9,6 +9,7 @@ yarn-error.log
 .DS_Store
 dist/
 .cache/
+cache/
 coverage/
 
 # JavaScript
