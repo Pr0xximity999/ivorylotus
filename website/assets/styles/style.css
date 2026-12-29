@@ -1,6 +1,7 @@
 :root {
   --hue: 110;
   --sat: 100%;
+  --val: 8%;
 }
 
 @supports (x: attr(x type(*))) {
@@ -12,6 +13,9 @@
     --sat: attr(data-sat type(<percentage>), var(--sat, 100%));
   }
 
+  :root[data-val] {
+    --val: attr(data-val type(<percentage>), var(--val, 8%));
+  }
 
   #colors-supported::after {
     content: "yes";
@@ -28,8 +32,8 @@
 * {
   box-sizing: border-box;
   --bg-color: black;
-  --font-color: hsl(var(--hue), var(--sat), 59%);
-  --card-color: hsl(var(--hue), var(--sat), 8%);
+  --font-color: hsl(var(--hue), var(--sat), calc(var(--val) + 55%));
+  --card-color: hsl(var(--hue), var(--sat), var(--val));
   --border-style: 3px solid var(--font-color);
 }
 

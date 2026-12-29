@@ -89,6 +89,9 @@
      .cardBox[data-sat] {
          --sat: attr(data-sat type(<percentage>), 100%);
      }
+    .cardBox[data-val] {
+         --val: attr(data-val type(<percentage>), 8%);
+     }
  }
 
 

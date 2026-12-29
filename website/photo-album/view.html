@@ -26,6 +26,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/assets/scripts/components.js"></script>
+    <script src="/assets/scripts/script.js"></script>
 </head>
 
 
@@ -49,10 +50,21 @@
                 <label id="view-photo-taken">{{taken_dt}}</label>
             </div>
         </section-photo-single>
-    
+
         <section-photo-single-img class="cardBox" closedby="any">
-            <img src="{{url}}" width="{{url.width}}" height="{{url.height}}">
+            <img id="mainImage" src="{{url}}" crossorigin="anonymous">
         </section-photo-single-img>
     </div-photo-single>
 </body>
+
 </html>
+
+
+<script defer>
+    const element1 = document.querySelector("section-photo-single")
+    const element2 = document.querySelector("section-photo-single-img")
+    const image = document.querySelector("#mainImage")
+    image.addEventListener("load", () => {
+        colorElementByImage(document.documentElement, image)
+    }, { once: true });
+</script>
