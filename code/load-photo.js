@@ -1,5 +1,6 @@
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
+import sharp from 'sharp';
 
 
 export async function ViewPhoto(req, res) {
@@ -19,14 +20,24 @@ export async function ViewPhoto(req, res) {
             const taken_dt = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt));
 
             // Some user agents get the big image, while some would trip over large images
-            const big_image_agents = ["discord"];
-            const is_big = big_image_agents.some(agent => user_agent.toLowerCase().includes(agent));
+            let url_thumb = photo.url + "?th=w";
+            let url_card = "summary"
+            const allowed_agents = ["discord", "telegram"]
+            allowed_agents.forEach(elem => {
+                if (user_agent.toLowerCase().includes(elem)) {
+                    url_thumb = photo.url 
+                    url_card = "summary_large_image"
+                }  
+            });
 
-            const url_thumb = is_big ? photo.url : `${photo.url}?th=w`;
-            const url_card = is_big ? "summary_large_image" : "summary";
-
-            const ext = new URL(photo.url).pathname.split('.').pop().toLowerCase();
-            const mime = ext === 'jpg' ? 'image/jpeg' : `image/${ext}`;
+            // Process image dimensions in case of landscape rotations
+            const image_res = await fetch(url_thumb);
+            if (!image_res.ok) throw new Error(`Photo fetching for metadata failed: ${photo_res.status}`);
+            const image_meta = await sharp(Buffer.from(await image_res.arrayBuffer())).metadata();
+            const is_sideways = image_meta.orientation ?? 1 >= 5;
+            const image_width = is_sideways ? image_meta.height : image_meta.width;
+            const image_height = is_sideways ? image_meta.width : image_meta.height;
+            console.log(`${image_meta.orientation}:\nVisible: ${image_width}, ${image_height}\nActual: ${image_meta.width}, ${image_meta.height} \nRotate: ${is_sideways}`)
 
 
             // List of replacements
@@ -36,7 +47,9 @@ export async function ViewPhoto(req, res) {
                 '{{url}}': photo.url,
                 '{{url.thumbnail}}': encodeURI(url_thumb),
                 '{{url.card}}': url_card,
-                '{{url.mime}}': `image/${mime}`,
+                '{{url.width}}': image_width,
+                '{{url.height}}': image_height,
+                '{{url.mime}}': `image/${image_meta.format}`,
                 '{{taken_dt}}': `Taken at ${taken_dt}`
             };
 
@@ -61,7 +74,11 @@ export async function ViewPhoto(req, res) {
                     acceptNode: function (node) {
                         if ((node.nodeName == '#text' && node.nodeValue) ||
                             (node.nodeName == 'A' && node.href) ||
-                            (node.nodeName == 'IMG' && node.src) ||
+                            (node.nodeName === 'IMG' && (
+                                node.hasAttribute('src') ||
+                                node.hasAttribute('width') ||
+                                node.hasAttribute('height')
+                            )) ||
                             (node.nodeName == 'META' && node.content)) {
                             return NodeFilter.FILTER_ACCEPT;
                         }
@@ -74,14 +91,22 @@ export async function ViewPhoto(req, res) {
 
             // Handle different types of nodes
             while (treeWalker.nextNode()) {
-                var node = treeWalker.currentNode;
-                if (node.nodeName == 'IMG') {
-                    node.src = replacer(node.src);
-                } else if (node.nodeName == "A") {
-                    node.href = replacer(node.href);
-                } else if (node.nodeName == 'META') {
-                    node.content = replacer(node.content)
-                } else { // Inner html content (textcontent)
+                const node = treeWalker.currentNode;
+                if (node.nodeName === 'IMG') {
+                    if (node.hasAttribute('src')) {
+                        node.setAttribute('src', replacer(node.getAttribute('src')));
+                    }
+                    if (node.hasAttribute('width')) {
+                        node.setAttribute('width', replacer(node.getAttribute('width')));
+                    }
+                    if (node.hasAttribute('height')) {
+                        node.setAttribute('height', replacer(node.getAttribute('height')));
+                    }
+                } else if (node.nodeName === 'A') {
+                    node.setAttribute('href', replacer(node.getAttribute('href')));
+                } else if (node.nodeName === 'META') {
+                    node.setAttribute('content', replacer(node.getAttribute('content')));
+                } else {
                     node.nodeValue = replacer(node.nodeValue);
                 }
             }

@@ -12,7 +12,8 @@
     <meta property="og:image" content="{{url.thumbnail}}" />
     <meta property="og:image:url" content="{{url.thumbnail}}" />
     <meta property="og:image:secure_url" content="{{url.thumbnail}}" />
-
+    <meta property="og:image:width" content="{{url.width}}" />
+    <meta property="og:image:height" content="{{url.height}}" />
     <meta property="og:image:type" content="{{url.mime}}" />
     <meta name="twitter:card" content="{{url.card}}">
 
@@ -52,7 +53,7 @@
         </section-photo-single>
     
         <section-photo-single-img class="cardBox" closedby="any">
-            <img src="{{url}}">
+            <img src="{{url}}" width="{{url.width}}" height="{{url.height}}">
         </section-photo-single-img>
     </div-photo-single>
 </body>
