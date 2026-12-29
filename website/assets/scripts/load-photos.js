@@ -31,19 +31,29 @@ try {
             photo_elementC.querySelector("#link").href = `/photo-album/view/${photo.id}`
             photo_elementC.querySelector("#taken_dt").textContent = dateFormatter.format(new Date(photo.taken_dt))
 
-            const url = photo_elementC.querySelector("#url")
-            url.src = encodeURI(photo.url) + "?th=w"
-            url.loading = "lazy"
-            url.classList.add("clickable")
-            url.onclick = () => {
-                document.getElementById("view-photo").showModal()
+            const img = photo_elementC.querySelector("#url")
+            const photoBox = photo_elementC.querySelector(".cardBox");
+            img.crossOrigin = "anonymous"; // For canvas reading
+            img.loading = "lazy"
+            img.addEventListener("load", () => {
+                colorElementByImage(photoBox, img)
+            }, { once: true });
+            
+            img.src = encodeURI(photo.url) + "?th=j"
+            img.classList.add("clickable")
+            img.onclick = () => {
+                const dialog = document.getElementById("view-photo");
+                dialog.showModal()
 
+                // Fill the dialog
                 document.getElementById("view-photo-img").src = photo.url
                 document.getElementById("view-photo-title").textContent = photo.title
                 document.getElementById("view-photo-description").textContent = photo.description
                 document.getElementById("view-photo-taken").textContent = `Taken at: ${dateFormatter.format(new Date(photo.taken_dt))}`
-            };
 
+                // Color the dialog
+                colorElementByImage(dialog, img)
+            };
             element_batch.appendChild(photo_elementC)
         });
 
