@@ -3,7 +3,7 @@ const path = require('path');
 const cors = require("cors");
 const express = require("express");
 const { logVisit } = require("./code/middleware.js");
-const { ViewPhoto } = require("./code/load-photo.js")
+const { ViewPhoto, ViewPhotoRaw } = require("./code/load-photo.js")
 require('dotenv').config();
 
 //Building the app
@@ -16,8 +16,8 @@ app.use(cors());
 app.use((req, res, next) => {
     let subdirectory = req.url.split("/");
 
-    //check if the subdirectory is a page or landingpage
-    //Prevents running these methods for every asset that's loaded
+    // check if the subdirectory is a page or landingpage
+    // Prevents running these methods for every asset that's loaded
     if (!['assets', 'badge'].includes(subdirectory[1])) {
         logVisit(req, res);
     }
@@ -26,9 +26,8 @@ app.use((req, res, next) => {
 app.use(express.static("./website"));
 
 //Photo inspector
-app.get('/photo-album/view/:id', (req, res) => {
-    ViewPhoto(req, res)
-})
+app.get('/photo-album/photo/:id', ViewPhotoRaw)
+app.get('/photo-album/view/:id',ViewPhoto)
 
 
 // Not found location
