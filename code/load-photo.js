@@ -60,7 +60,7 @@ export async function ViewPhoto(req, res) {
         const taken_dt = Intl.DateTimeFormat("en-UK", { dateStyle: 'long', timeStyle: 'short' }).format(new Date(photo.taken_dt));
 
         // Some user agents get the big image, while some would trip over large images
-        const is_big = ["discord", "telegram"].some(agent => user_agent.includes(agent));
+        const is_big = ["discord"].some(agent => user_agent.includes(agent));
         const url_thumb = is_big
             ? `https://ivorylotus.dev/photo-album/photo/${encodeURIComponent(id)}`
             : encodeURI(`${photo.url}?th=wf`);
